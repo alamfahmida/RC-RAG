@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rc-rag"
+version = "0.1.0"
+description = "Multi-stage paraphrase infusion for retrieval-augmented relation completion"
+readme = "README.md"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+  "elasticsearch==8.13.0",
+  "numpy==1.26.4",
+  "openai==1.109.1",
+  "pandas==2.3.1",
+  "torch==2.4.1",
+  "tqdm==4.67.1",
+  "transformers==5.13.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.3.5", "ruff==0.11.2"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

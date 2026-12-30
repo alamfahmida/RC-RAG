@@ -1,0 +1,42 @@
+{
+  "founded by": {
+    "paraphrases": ["founder", "founded by", "established by", "created by", "initiated by", "was founded", "set up", "started by", "launched by"],
+    "expected_types": ["PERSON"],
+    "question": "Who founded {entity}?"
+  },
+  "performer": {
+    "paraphrases": ["performed by", "performer", "singer", "musician", "artist", "actor", "actress", "band member", "vocalist", "stage performer"],
+    "expected_types": ["PERSON", "ORG"],
+    "question": "Who performed {entity}?"
+  },
+  "composer": {
+    "paraphrases": ["composed by", "composer", "written by", "music by", "score by", "soundtrack by", "arranged by", "orchestrated by"],
+    "expected_types": ["PERSON"],
+    "question": "Who composed {entity}?"
+  },
+  "place of birth": {
+    "paraphrases": ["born", "born in", "birthplace", "was born", "place of birth", "native of", "originated in"],
+    "expected_types": ["GPE", "LOC"],
+    "question": "Where was {entity} born?"
+  },
+  "place of death": {
+    "paraphrases": ["died", "died in", "passed away", "place of death", "death occurred", "buried in"],
+    "expected_types": ["GPE", "LOC"],
+    "question": "Where did {entity} die?"
+  },
+  "employer": {
+    "paraphrases": ["employer", "employed by", "works for", "worked for", "job at", "employee of", "staff of", "associated with"],
+    "expected_types": ["ORG"],
+    "question": "Who is {entity} employed by?"
+  },
+  "educated at": {
+    "paraphrases": ["studied at", "educated at", "graduated from", "alma mater", "attended", "received degree from"],
+    "expected_types": ["ORG"],
+    "question": "Where did {entity} study?"
+  },
+  "residence": {
+    "paraphrases": ["residence", "resides in", "lives in", "home in", "dwelling in", "based in", "currently lives in"],
+    "expected_types": ["GPE", "LOC"],
+    "question": "Where does {entity} live?"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "founded by": {
+    "paraphrases": ["founder", "founded by", "established by", "created by", "initiated by", "was founded"],
+    "expected_types": ["PERSON"],
+    "question": "Who founded {entity}?"
+  },
+  "performer": {
+    "paraphrases": ["performed by", "performer", "singer", "musician", "artist", "actor", "actress"],
+    "expected_types": ["PERSON", "ORG"],
+    "question": "Who performed {entity}?"
+  },
+  "composer": {
+    "paraphrases": ["composed by", "composer", "written by", "music by", "score by"],
+    "expected_types": ["PERSON"],
+    "question": "Who composed {entity}?"
+  },
+  "place of birth": {
+    "paraphrases": ["born", "born in", "birthplace", "was born", "place of birth"],
+    "expected_types": ["GPE", "LOC"],
+    "question": "Where was {entity} born?"
+  },
+  "place of death": {
+    "paraphrases": ["died", "died in", "passed away", "place of death"],
+    "expected_types": ["GPE", "LOC"],
+    "question": "Where did {entity} die?"
+  },
+  "employer": {
+    "paraphrases": ["employed by", "works for", "worked for", "job at"],
+    "expected_types": ["ORG"],
+    "question": "Who is {entity} employed by?"
+  },
+  "educated at": {
+    "paraphrases": ["studied at", "educated at", "graduated from", "alma mater"],
+    "expected_types": ["ORG"],
+    "question": "Where did {entity} study?"
+  },
+  "residence": {
+    "paraphrases": ["resides in", "lives in", "home in", "dwelling in"],
+    "expected_types": ["GPE", "LOC"],
+    "question": "Where does {entity} live?"
+  },
+  "spouse": {
+    "paraphrases": ["spouse", "married to", "wife", "husband", "partner", "wedded to", "marriage to", "life partner", "spousal", "their spouse"],
+    "expected_types": ["PERSON"],
+    "question": "Who is the spouse of {entity}?"
+  },
+  "country of citizenship": {
+    "paraphrases": ["citizenship", "citizen of", "nationality", "holds citizenship", "country of origin", "national of", "belongs to", "citizen status", "legal nationality", "national citizen"],
+    "expected_types": ["GPE", "LOC"],
+    "question": "What country is {entity} a citizen of?"
+  },
+  "shares border with": {
+    "paraphrases": ["borders", "bordering", "shares border", "neighboring", "adjacent to", "common border", "bordered by", "touches", "land border", "nearby"],
+    "expected_types": ["GPE", "LOC"],
+    "question": "Which place does {entity} share a border with?"
+  },
+  "producer": {
+    "paraphrases": ["produced by", "producer", "film producer", "music producer", "executive producer", "production by", "producing", "album producer", "produced the", "production credit"],
+    "expected_types": ["PERSON"],
+    "question": "Who is the producer of {entity}?"
+  }
+}

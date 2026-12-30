@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1920" height="860" viewBox="0 0 1920 860"
+     role="img" aria-labelledby="title desc">
+  <title id="title">RC-RAG pipeline with multi-stage relation-paraphrase guidance</title>
+  <desc id="desc">A left-to-right vector diagram showing paraphrase-guided retrieval, context summarization, and generation for the query Alice Wolfson educated at, producing Barnard College.</desc>
+
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#25364d"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#27679c"/>
+    </marker>
+    <marker id="arrow-stage" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#17263b"/>
+    </marker>
+    <marker id="arrow-small" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#25364d"/>
+    </marker>
+    <marker id="arrow-small-blue" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#27679c"/>
+    </marker>
+    <style>
+      text { font-family: "Liberation Sans", Arial, Helvetica, sans-serif; fill: #17263b; }
+      .title { font-size: 38px; font-weight: 700; }
+      .subtitle { font-size: 24px; fill: #40536c; }
+      .stage-title { font-size: 30px; font-weight: 700; }
+      .box-title { font-size: 23px; font-weight: 700; }
+      .body { font-size: 21px; }
+      .small { font-size: 18px; }
+      .tiny { font-size: 16px; }
+      .label { font-size: 17px; font-weight: 700; letter-spacing: 0.5px; }
+      .arrow { fill: none; stroke: #25364d; stroke-width: 2.4; marker-end: url(#arrow-dark); }
+      .query-arrow { fill: none; stroke: #25364d; stroke-width: 2; marker-end: url(#arrow-small); }
+      .corpus-arrow { fill: none; stroke: #27679c; stroke-width: 2.2; marker-end: url(#arrow-small-blue); }
+      .fusion-arrow { fill: none; stroke: #25364d; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow-small); }
+      .guide-arrow { fill: none; stroke: #27679c; stroke-width: 3; marker-end: url(#arrow-blue); }
+      .inner-box { fill: #ffffff; stroke-width: 2; }
+    </style>
+  </defs>
+
+  <!-- White background -->
+  <rect x="0" y="0" width="1920" height="860" fill="#ffffff"/>
+
+  <!-- Input query -->
+  <rect x="30" y="306" width="210" height="236" rx="14"
+        fill="#f7f9fc" stroke="#54647a" stroke-width="2.2"/>
+  <text x="135" y="340" text-anchor="middle" class="label" fill="#54647a">INPUT QUERY</text>
+  <line x1="52" y1="354" x2="218" y2="354" stroke="#c7d0dc" stroke-width="1.5"/>
+  <text x="52" y="386" class="small" fill="#52657b">Entity 1</text>
+  <text x="52" y="412" class="box-title">Alice Wolfson</text>
+  <rect x="43" y="426" width="184" height="60" rx="8" fill="#eef6fc" stroke="#91b9d8"/>
+  <text x="52" y="448" class="small" fill="#52657b">Relation</text>
+  <text x="52" y="474" class="box-title">educated at</text>
+  <rect x="40" y="495" width="190" height="29" rx="7" fill="#e8f2fb" stroke="#9bbddd"/>
+  <text x="135" y="515" text-anchor="middle" font-size="12">(Alice Wolfson, educated at, ?)</text>
+
+  <!-- Shared relation-paraphrase guidance -->
+  <rect x="270" y="28" width="1620" height="190" rx="17"
+        fill="#f3f8fd" stroke="#27679c" stroke-width="2.6"/>
+  <text x="1080" y="68" text-anchor="middle" class="title">Multi-Stage Relation-Paraphrase Guidance</text>
+  <text x="1080" y="98" text-anchor="middle" class="subtitle">The same relation cues guide retrieval, evidence preservation, and answer generation.</text>
+
+  <rect x="302" y="121" width="270" height="70" rx="11"
+        fill="#ffffff" stroke="#6b88a7" stroke-width="2"/>
+  <text x="437" y="150" text-anchor="middle" class="box-title">Relation Paraphrase</text>
+  <text x="437" y="175" text-anchor="middle" class="box-title">Generation</text>
+  <rect x="312" y="196" width="250" height="17" rx="8"
+        fill="#dbeaf7" stroke="#91b9d8"/>
+  <text x="437" y="209" text-anchor="middle" font-size="14" font-weight="700"
+        fill="#27679c">Offline, one-time preprocessing</text>
+  <path d="M 584 156 H 625" class="arrow"/>
+
+  <rect x="642" y="126" width="170" height="59" rx="12" fill="#dcecf9" stroke="#b5d0e7"/>
+  <text x="727" y="162" text-anchor="middle" class="body">studied at</text>
+  <rect x="829" y="126" width="170" height="59" rx="12" fill="#dcecf9" stroke="#b5d0e7"/>
+  <text x="914" y="162" text-anchor="middle" class="body">educated at</text>
+  <rect x="1016" y="126" width="220" height="59" rx="12" fill="#dcecf9" stroke="#b5d0e7"/>
+  <text x="1126" y="162" text-anchor="middle" class="body">graduated from</text>
+  <rect x="1253" y="126" width="170" height="59" rx="12" fill="#dcecf9" stroke="#b5d0e7"/>
+  <text x="1338" y="162" text-anchor="middle" class="body">alma mater</text>
+  <text x="1452" y="163" class="box-title">…</text>
+  <rect x="1500" y="126" width="350" height="59" rx="12" fill="#ffffff" stroke="#b5c6d7"/>
+  <text x="1675" y="151" text-anchor="middle" class="small" fill="#52657b">Shared signal used in</text>
+  <text x="1675" y="174" text-anchor="middle" class="small">all three pipeline stages</text>
+
+  <!-- Relation feeds paraphrase generation. -->
+  <path d="M 227 456 H 252 V 156 H 302" class="arrow"/>
+
+  <!-- Stage backgrounds -->
+  <rect x="270" y="260" width="590" height="560" rx="18"
+        fill="#f4f9fd" stroke="#2b82bd" stroke-width="2.4" stroke-dasharray="9 7"/>
+  <rect x="900" y="260" width="545" height="560" rx="18"
+        fill="#f4fbf7" stroke="#2e9b63" stroke-width="2.4" stroke-dasharray="9 7"/>
+  <rect x="1485" y="260" width="405" height="560" rx="18"
+        fill="#fff9f1" stroke="#d97706" stroke-width="2.4" stroke-dasharray="9 7"/>
+
+  <!-- Guidance arrows to all stages -->
+  <path d="M 575 218 V 250" class="guide-arrow"/>
+  <path d="M 1182 218 V 250" class="guide-arrow"/>
+  <path d="M 1688 218 V 250" class="guide-arrow"/>
+
+  <!-- Stage 1 header -->
+  <circle cx="310" cy="304" r="25" fill="#27679c"/>
+  <text x="310" y="314" text-anchor="middle" font-size="28" font-weight="700" fill="#ffffff">1</text>
+  <text x="350" y="299" class="stage-title">Paraphrase-Guided</text>
+  <text x="350" y="328" class="stage-title">Retrieval</text>
+  <line x1="292" y1="350" x2="838" y2="350" stroke="#a8c9df" stroke-width="1.5"/>
+  <text x="292" y="375" class="small" fill="#52657b">Dense and lexical retrievers use separate query formulations.</text>
+
+  <!-- The input query independently branches to both retrievers. -->
+  <path d="M 230 510 H 278" fill="none" stroke="#25364d" stroke-width="2.4"/>
+  <path d="M 278 510 V 426 H 300" class="query-arrow"/>
+  <path d="M 278 510 V 576 H 300" class="query-arrow"/>
+  <circle cx="278" cy="510" r="4" fill="#25364d"/>
+
+  <!-- Query branches to both retrievers; the corpus index independently supplies both. -->
+  <rect x="300" y="382" width="235" height="70" rx="11" class="inner-box" stroke="#2b82bd"/>
+  <text x="417" y="404" text-anchor="middle" font-size="20" font-weight="700">Dense Retriever</text>
+  <rect x="307" y="411" width="221" height="35" rx="6" fill="#e8f2fb"/>
+  <text x="417" y="427" text-anchor="middle" font-size="15.5" fill="#314b68">“Where did Alice Wolfson</text>
+  <text x="417" y="443" text-anchor="middle" font-size="15.5" fill="#314b68">study?”</text>
+
+  <rect x="345" y="470" width="145" height="54" rx="11" fill="#eef3f8" stroke="#53667d" stroke-width="2"/>
+  <ellipse cx="417" cy="482" rx="19" ry="5" fill="#dcecf9" stroke="#53667d" stroke-width="1.4"/>
+  <path d="M 398 482 V 492 C 398 500 436 500 436 492 V 482" fill="#dcecf9" stroke="#53667d" stroke-width="1.4"/>
+  <path d="M 398 488 C 398 496 436 496 436 488" fill="none" stroke="#53667d" stroke-width="1.1"/>
+  <text x="417" y="517" text-anchor="middle" font-size="18" font-weight="700">Corpus Index</text>
+
+  <rect x="300" y="542" width="235" height="70" rx="11" class="inner-box" stroke="#2b82bd"/>
+  <text x="417" y="562" text-anchor="middle" font-size="19" font-weight="700">Lexical Retriever</text>
+  <rect x="307" y="570" width="221" height="36" rx="6" fill="#e8f2fb"/>
+  <text x="417" y="585" text-anchor="middle" font-size="14.5" fill="#314b68">Alice Wolfson AND</text>
+  <text x="417" y="601" text-anchor="middle" font-size="12" fill="#314b68">(“educated at” OR “studied at” OR …)</text>
+
+  <path d="M 417 470 V 452" class="corpus-arrow"/>
+  <path d="M 417 524 V 542" class="corpus-arrow"/>
+
+  <rect x="570" y="456" width="110" height="90" rx="11" class="inner-box" stroke="#2b82bd"/>
+  <text x="625" y="483" text-anchor="middle" font-size="18" font-weight="700">Reciprocal</text>
+  <text x="625" y="506" text-anchor="middle" font-size="18" font-weight="700">Rank</text>
+  <text x="625" y="529" text-anchor="middle" font-size="18" font-weight="700">Fusion</text>
+
+  <rect x="720" y="456" width="120" height="90" rx="11" class="inner-box" stroke="#53667d"/>
+  <text x="780" y="490" text-anchor="middle" font-size="20" font-weight="700">Retrieved</text>
+  <text x="780" y="515" text-anchor="middle" font-size="20" font-weight="700">Passages</text>
+  <rect x="751" y="522" width="58" height="16" rx="4" fill="#e8f2fb" stroke="#8eb6d6"/>
+  <line x1="759" y1="527" x2="801" y2="527" stroke="#6f91ad" stroke-width="1.3"/>
+  <line x1="759" y1="531" x2="795" y2="531" stroke="#6f91ad" stroke-width="1.3"/>
+  <line x1="759" y1="535" x2="803" y2="535" stroke="#6f91ad" stroke-width="1.3"/>
+
+  <path d="M 535 426 H 552 V 480 H 570" class="fusion-arrow"/>
+  <path d="M 535 576 H 552 V 522 H 570" class="fusion-arrow"/>
+  <path d="M 680 501 H 720" class="arrow"/>
+  <path d="M 780 546 V 608" class="arrow"/>
+
+  <!-- Evidence examples -->
+  <rect x="292" y="620" width="553" height="170" rx="12" fill="#ffffff" stroke="#aebdcb" stroke-width="1.8"/>
+  <text x="312" y="649" class="box-title">Retrieved evidence</text>
+  <text x="548" y="649" class="small" fill="#66778a">(relevant + noisy)</text>
+
+  <rect x="312" y="668" width="82" height="25" rx="13" fill="#dff3e7"/>
+  <text x="353" y="686" text-anchor="middle" class="tiny" fill="#207148">RELEVANT</text>
+  <text x="409" y="687" font-size="17">“… Alice Wolfson is a graduate of</text>
+  <rect x="665" y="665" width="170" height="29" rx="5" fill="#fff0c7"/>
+  <text x="674" y="687" font-size="17">Barnard College …”</text>
+
+  <rect x="312" y="709" width="82" height="25" rx="13" fill="#dff3e7"/>
+  <text x="353" y="727" text-anchor="middle" class="tiny" fill="#207148">RELEVANT</text>
+  <text x="409" y="728" font-size="17">“… educational background at</text>
+  <rect x="637" y="706" width="198" height="29" rx="5" fill="#fff0c7"/>
+  <text x="647" y="728" font-size="17">Barnard College …”</text>
+
+  <rect x="312" y="750" width="82" height="25" rx="13" fill="#eceff3"/>
+  <text x="353" y="768" text-anchor="middle" class="tiny" fill="#677587">NOISE</text>
+  <text x="409" y="769" font-size="18" fill="#66778a">“… David Wolfson was educated at Clifton College …”</text>
+
+  <!-- High-contrast stage transition: retrieval to summarization -->
+  <path d="M 868 540 H 892" fill="none" stroke="#17263b" stroke-width="1.8"
+        marker-end="url(#arrow-stage)"/>
+
+  <!-- Stage 2 header -->
+  <circle cx="940" cy="304" r="25" fill="#2e8b57"/>
+  <text x="940" y="314" text-anchor="middle" font-size="28" font-weight="700" fill="#ffffff">2</text>
+  <text x="980" y="299" class="stage-title">Paraphrase-Guided</text>
+  <text x="980" y="328" class="stage-title">Context Summarization</text>
+  <line x1="922" y1="350" x2="1423" y2="350" stroke="#a9d6bd" stroke-width="1.5"/>
+
+  <!-- Summarization guidance -->
+  <rect x="922" y="375" width="501" height="160" rx="12" fill="#ffffff" stroke="#8fc7aa" stroke-width="1.8"/>
+  <text x="942" y="405" class="box-title">Guidance signals</text>
+  <rect x="942" y="420" width="175" height="36" rx="8" fill="#e4f4eb"/>
+  <text x="1029" y="444" text-anchor="middle" font-size="16">Relation: educated at</text>
+  <rect x="1127" y="420" width="276" height="36" rx="8" fill="#e8f2fb"/>
+  <text x="1265" y="444" text-anchor="middle" font-size="15">Paraphrases: studied at · alma mater · …</text>
+  <rect x="942" y="468" width="195" height="36" rx="8" fill="#e4f4eb"/>
+  <text x="1039" y="492" text-anchor="middle" class="small">Expected type: ORG</text>
+  <rect x="1150" y="466" width="253" height="48" rx="8" fill="#f5f8fb" stroke="#c4ced9"/>
+  <text x="1276" y="486" text-anchor="middle" class="tiny" fill="#52657b">Preserve relevant evidence;</text>
+  <text x="1276" y="505" text-anchor="middle" class="tiny" fill="#52657b">suppress noisy content.</text>
+
+  <path d="M 1050 535 V 572" class="arrow"/>
+  <rect x="942" y="572" width="216" height="103" rx="12" class="inner-box" stroke="#2e9b63"/>
+  <text x="1050" y="612" text-anchor="middle" class="box-title">Context</text>
+  <text x="1050" y="640" text-anchor="middle" class="box-title">Summarizer</text>
+  <text x="1050" y="661" text-anchor="middle" class="tiny" fill="#52657b">relation-aware filtering</text>
+
+  <path d="M 1158 624 H 1190" class="arrow"/>
+  <rect x="1190" y="550" width="242" height="153" rx="12" fill="#ffffff" stroke="#2e9b63" stroke-width="2.2"/>
+  <text x="1306" y="578" text-anchor="middle" class="label" fill="#2e7d54">SUMMARY</text>
+  <line x1="1210" y1="590" x2="1402" y2="590" stroke="#b8d8c6"/>
+  <text x="1206" y="612" font-size="16">Alice Wolfson is a graduate</text>
+  <text x="1206" y="631" font-size="16">of Barnard College, where she</text>
+  <text x="1206" y="650" font-size="16">received her education.</text>
+  <text x="1206" y="669" font-size="16">As a former Fulbright</text>
+  <text x="1206" y="688" font-size="16">Scholar, …</text>
+
+  <rect x="942" y="716" width="480" height="70" rx="11" fill="#e9f6ee" stroke="#b9dbc7"/>
+  <text x="1182" y="744" text-anchor="middle" class="small" fill="#52657b">Output passed forward:</text>
+  <text x="1182" y="770" text-anchor="middle" class="box-title">concise, relation-relevant evidence</text>
+
+  <!-- High-contrast stage transition: summarization to generation -->
+  <path d="M 1453 540 H 1477" fill="none" stroke="#17263b" stroke-width="1.8"
+        marker-end="url(#arrow-stage)"/>
+
+  <!-- Stage 3 header -->
+  <circle cx="1525" cy="304" r="25" fill="#d97706"/>
+  <text x="1525" y="314" text-anchor="middle" font-size="28" font-weight="700" fill="#ffffff">3</text>
+  <text x="1565" y="299" class="stage-title">Paraphrase-Guided</text>
+  <text x="1565" y="328" class="stage-title">Generation</text>
+  <line x1="1507" y1="350" x2="1868" y2="350" stroke="#e7c28c" stroke-width="1.5"/>
+
+  <rect x="1515" y="375" width="345" height="190" rx="12" fill="#ffffff" stroke="#dc9a45" stroke-width="1.8"/>
+  <text x="1537" y="406" class="box-title">Generation inputs</text>
+  <text x="1537" y="438" class="body">• Entity 1: Alice Wolfson</text>
+  <text x="1537" y="466" class="body">• Relation: educated at</text>
+  <text x="1537" y="494" class="body">• Relation paraphrases</text>
+  <text x="1537" y="522" class="body">• Expected type: ORG</text>
+  <text x="1537" y="550" class="body">• Summarized evidence</text>
+
+  <path d="M 1688 565 V 593" class="arrow"/>
+  <rect x="1562" y="604" width="252" height="72" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2.2"/>
+  <text x="1688" y="635" text-anchor="middle" class="box-title">Final Generator</text>
+  <text x="1688" y="660" text-anchor="middle" class="small" fill="#52657b">relation completion</text>
+
+  <path d="M 1688 676 V 706" class="arrow"/>
+  <rect x="1535" y="716" width="305" height="82" rx="13" fill="#fff1d6" stroke="#d97706" stroke-width="2.4"/>
+  <text x="1688" y="744" text-anchor="middle" class="label" fill="#9a4e00">PREDICTED ENTITY 2</text>
+  <text x="1688" y="779" text-anchor="middle" font-size="30" font-weight="700">Barnard College</text>
+</svg>
