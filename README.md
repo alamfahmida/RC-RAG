@@ -143,11 +143,18 @@ source trees and model checkpoints are not vendored here.
 
 ## Citation
 
-Please cite the accompanying paper. Final archival BibTeX metadata should be
-added here after publication.
-
-## License
-
-No code license has been assigned yet. The authors should select a code license
-with all contributors before making the repository public. Benchmark records
-and retrieved Wikipedia text remain subject to their source dataset licenses.
+Please cite the paper.
+Paper: [ACL Anthology](https://aclanthology.org/2026.findings-aacl.143/)  
+```bibtex
+@inproceedings{alam-etal-2026-bridging,
+  title = "Bridging the Long-Tail Gap: Robust Retrieval-Augmented Relation Completion via Multi-Stage Paraphrase Infusion",
+  author = "Alam, Fahmida and Surdeanu, Mihai and Riloff, Ellen",
+  booktitle = "Findings of the Association for Computational Linguistics: IJCNLP-AACL 2026",
+  month = nov,
+  year = "2026",
+  address = "Hengqin, China",
+  publisher = "Association for Computational Linguistics",
+  pages = "2805--2823",
+  doi = "10.18653/2026.findings-aacl.143",
+  url = "https://aclanthology.org/2026.findings-aacl.143/"
+}
