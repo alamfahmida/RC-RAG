@@ -1,5 +1,7 @@
 # RC-RAG
 
+[Paper: *Bridging the Long-Tail Gap: Robust Retrieval-Augmented Relation Completion via Multi-Stage Paraphrase Infusion*](https://aclanthology.org/2026.findings-aacl.143/)
+
 > RC-RAG is a training-free retrieval-augmented framework for relation completion in long-tail knowledge bases. It strengthens the entire reasoning pipeline by injecting relation paraphrases into three stages—hybrid retrieval, context summarization, and final answer generation—without requiring additional model training or fine-tuning. This repository provides the implementation, benchmark configurations, data, and reproduction scripts needed to apply RC-RAG to sparse and difficult relation queries.
 
 ![RC-RAG pipeline](figures/rc_rag_pipeline.svg)
